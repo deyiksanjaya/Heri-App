@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Note is a customizable digital magic tool for magicians and mentalists. Discover visual magic, Peek, Gravity and Prediction modes.">
+<meta name="theme-color" content="#fafaf9">
+<title>The Note — Ordinary Notes. Extraordinary Magic.</title>
+<style>
+:root{color-scheme:light;--ink:#191919;--muted:#747470}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fafaf9;color:var(--ink);line-height:1.6}
+#tn{overflow:hidden}
+#tn button{font:inherit;cursor:pointer}
+#tn button:focus-visible,#tn summary:focus-visible{outline:2px solid #777;outline-offset:4px}
+#tn nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 6%;border-bottom:1px solid #e8e8e5;background:#fafaf9}
+#tn .brand{font-family:Georgia,serif;font-size:22px;letter-spacing:-1px;font-weight:bold}
+#tn nav .links{display:flex;gap:16px;align-items:center}
+#tn nav button{background:none;border:0;font-size:12px;color:#535350;padding:5px 0}
+#tn .hero{text-align:center;padding:64px 7% 65px;background:white}
+#tn .logo{width:210px;max-width:100%;height:auto;mix-blend-mode:multiply;display:block;margin:0 auto 25px}
+#tn .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#777;font-weight:600}
+#tn h1,#tn h2,#tn h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;line-height:1.12;margin:0}
+#tn h1{font-size:clamp(38px,7vw,76px);margin:20px auto;max-width:800px}
+#tn h1 em{font-weight:400;color:#888884}
+#tn .lead{max-width:520px;margin:22px auto;color:#666;font-size:15px}
+#tn .primary,#tn .secondary{border-radius:30px;padding:12px 23px;font-size:13px;font-weight:600;transition:.2s}
+#tn .primary{background:#191919;color:white;border:1px solid #191919}
+#tn .secondary{background:transparent;color:#191919;border:1px solid #d1d1cd}
+#tn .primary:hover{background:#555;transform:translateY(-2px)}
+#tn .secondary:hover{background:#efefec}
+#tn .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:30px}
+#tn .strip{border-top:1px solid #deded9;border-bottom:1px solid #deded9;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;padding:19px 12px;font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:#676763}
+#tn section.content{padding:65px 6%}
+#tn .intro{text-align:center;max-width:630px;margin:0 auto 30px}
+#tn h2{font-size:clamp(32px,5vw,48px);margin:12px 0}
+#tn .intro p{color:#777;font-size:14px}
+#tn .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:24px 0 18px}
+#tn .tab{font-size:12px;padding:10px 15px;border:1px solid #deded9;background:transparent;border-radius:25px;color:#555}
+#tn .tab.active{background:#191919;border-color:#191919;color:#fff}
+#tn .feature{background:white;border:1px solid #e4e4df;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:375px;max-width:1100px;margin:auto}
+#tn .featurecopy{padding:35px 30px;display:flex;flex-direction:column;justify-content:center}
+#tn .index{font-size:11px;letter-spacing:2px;color:#8a8a84;text-transform:uppercase}
+#tn h3{font-size:32px;margin:12px 0 15px}
+#tn .featurecopy p{font-size:14px;color:#666;margin:0 0 12px}
+#tn .steps{font-size:12px;color:#555;border-top:1px solid #eee;margin-top:14px;padding-top:15px}
+#tn .stage{background:#eaeae6;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:25px 12px;min-width:0}
+#tn .devices{display:flex;justify-content:center;align-items:center;gap:12px;max-width:100%}
+#tn .phone{height:260px;width:148px;border:6px solid #252525;background:#fff;border-radius:25px;position:relative;overflow:hidden;box-shadow:0 15px 26px #0002}
+#tn .notch{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:45px;height:12px;border-radius:10px;background:#252525;z-index:2}
+#tn .screen{position:absolute;inset:30px 12px 16px;font-family:Georgia,serif;overflow:hidden}
+#tn .phone .topline{font-family:sans-serif;font-size:8px;letter-spacing:1px;color:#888;border-bottom:1px solid #eee;padding-bottom:8px}
+#tn .canvas{height:170px;position:relative;display:flex;align-items:center;justify-content:center}
+#tn .star{width:82px;height:82px}
+#tn .letters{position:absolute;inset:7px 0}
+#tn .letter{position:absolute;font-family:"Comic Sans MS",Georgia,serif;font-size:18px;color:#222}
+#tn .reveal{font-size:25px;text-align:center;line-height:1.2;}
+#tn .demo-caption{font-size:10px;color:#777;text-align:center;max-width:220px}
+#tn .dark{background:#191919;color:#fff;padding:65px 6%}
+#tn .dark .eyebrow,#tn .dark p{color:#aeaeaa}
+#tn .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:35px}
+#tn .benefit{border-top:1px solid #555;padding-top:20px}
+#tn .benefit svg{width:27px;height:27px;stroke:#ddd;fill:none;stroke-width:1.4}
+#tn .benefit h4{font-size:15px;margin:12px 0 5px;font-weight:500}
+#tn .benefit p{font-size:12px;margin:0}
+#tn .faqs{max-width:680px;margin:auto}
+#tn details{border-bottom:1px solid #dcdcd7;padding:19px 0;font-size:14px}
+#tn summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+#tn summary::-webkit-details-marker{display:none}
+#tn summary:after{content:'+';font-size:18px;color:#888}
+#tn details[open] summary:after{content:'−'}
+#tn details p{color:#777;font-size:13px;padding-right:20px;margin-bottom:0}
+#tn .closing{text-align:center;background:#eaeae6;padding:60px 7%}
+#tn .closing p{color:#666;font-size:14px}
+#tn footer{padding:27px 6%;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:10px;color:#777}
+@media(max-width:600px){#tn nav{padding:15px 5%}#tn nav .links{gap:12px}#tn nav button{font-size:11px}#tn .hero{padding-top:40px;padding-bottom:45px}#tn .feature{grid-template-columns:1fr}#tn .featurecopy{padding:26px}#tn .benefits{grid-template-columns:1fr;gap:24px}#tn section.content{padding:45px 5%}#tn .dark{padding:45px 5%}#tn footer{flex-direction:column;align-items:flex-start;gap:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tn *,#tn *::before,#tn *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="tn">
+<nav aria-label="Main navigation">
+<div class="brand">The Note.</div>
+<div class="links"><button data-scroll="tn-modes">Effects</button><button data-scroll="tn-about">Features</button><button data-scroll="tn-faq">FAQ</button></div>
+</nav>
+<main>
+<div class="hero">
+<img class="logo" alt="The Note original handwritten logo" src="thenote.png" width="1800" height="1200">
+<div class="eyebrow">A new dimension of digital magic</div>
+<h1>Ordinary notes.<br><em>Extraordinary magic.</em></h1>
+<p class="lead">Read minds, bring handwritten drawings to life, and reveal impossible predictions. A powerful magic tool designed for magicians and mentalists.</p>
+<div class="actions"><button class="primary" data-scroll="tn-modes">Discover the magic &nbsp;↓</button><button class="secondary" data-scroll="tn-about">Explore features</button></div>
+<p style="font-size:11px;color:#999;margin-top:20px">Created by Heri Sanjaya · Designed for iPhone</p>
+</div>
+<div class="strip"><span>Visual magic</span><span>·</span><span>Mind reading</span><span>·</span><span>Predictions</span></div>
+<section class="content" id="tn-modes">
+<div class="intro"><div class="eyebrow">The experience</div><h2>Four ways to make<br>the impossible happen.</h2><p>Discover a collection of distinctive effects. Familiar handwriting, extraordinary possibilities.</p></div>
+<div class="tabs" role="tablist" aria-label="Magic modes">
+<button class="tab active" data-mode="0" role="tab" aria-selected="true" aria-controls="tn-panel" id="tn-tab-0">Visual Magic</button>
+<button class="tab" data-mode="1" role="tab" aria-selected="false" aria-controls="tn-panel" id="tn-tab-1" tabindex="-1">Peek</button>
+<button class="tab" data-mode="2" role="tab" aria-selected="false" aria-controls="tn-panel" id="tn-tab-2" tabindex="-1">Gravity</button>
+<button class="tab" data-mode="3" role="tab" aria-selected="false" aria-controls="tn-panel" id="tn-tab-3" tabindex="-1">Prediction</button>
+</div>
+<div class="feature" id="tn-panel" role="tabpanel" aria-labelledby="tn-tab-0">
+<div class="featurecopy"><div class="index" id="tn-index">01 / Visual Magic</div><h3 id="tn-title">Bring drawings to life.</h3><p id="tn-desc">A spectator draws a star on their own phone. With a gesture, it disappears, returns, and moves without you touching the screen.</p><p id="tn-desc2">Then, the impossible happens: their drawing travels from their phone to yours.</p><div class="steps" id="tn-steps">Vanish &amp; reappear · Animation · Impossible transfer</div></div>
+<div class="stage">
+<div class="devices" id="tn-devices" role="img" aria-label="Illustration of a handwritten star on a phone"><div class="phone"><div class="notch"></div><div class="screen"><div class="topline">THE NOTE</div><div class="canvas"><svg class="star" viewBox="0 0 100 100" role="img" aria-label="Handwritten star"><path d="M49 10 L61 38 L92 40 L67 60 L77 89 L49 71 L21 88 L30 59 L8 40 L38 37 Z" stroke="#292929" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div></div></div></div>
+<div class="demo-caption" id="tn-caption">Concept illustration · Not an actual app screenshot</div>
+</div></div>
+</section>
+<section class="dark" id="tn-about"><div class="eyebrow">Made for performers</div><h2>Let the magic<br>speak for itself.</h2><p style="max-width:480px;font-size:14px">Technology should complement your performance, not define it. The Note gives you creative tools to make ordinary interactions feel extraordinary.</p>
+<div class="benefits">
+<div class="benefit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-1 11-11-4-4L5 15zM13 7l4 4M4 20l1-5"/></svg><h4>Natural handwriting</h4><p>Create effects with handwritten letters, words and drawings.</p></div>
+<div class="benefit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#191919"/><circle cx="15" cy="12" r="2" fill="#191919"/><circle cx="10" cy="18" r="2" fill="#191919"/></svg><h4>Make it your own</h4><p>Customize your experience to complement your own performance style.</p></div>
+<div class="benefit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19L19 5"/></svg><h4>More possibilities</h4><p>More effects and features planned for future updates.</p></div>
+</div></section>
+<section class="content" id="tn-faq">
+<div class="intro"><div class="eyebrow">Good to know</div><h2>Frequently asked questions.</h2></div>
+<div class="faqs">
+<details><summary>What is The Note?</summary><p>The Note is a digital magic and mentalism tool that uses handwritten drawings, letters, animations and natural gestures to create theatrical illusions.</p></details>
+<details><summary>Who is it designed for?</summary><p>Magicians and mentalists who perform close-up magic, visual illusions, thought revelations and predictions.</p></details>
+<details><summary>Can I perform magic on a spectator's phone?</summary><p>Yes. The visual magic experience includes effects involving the spectator's phone, including drawing animations and an impossible transfer between devices.</p></details>
+<details><summary>Can I customize my performance?</summary><p>The Note offers customizable settings to help you adapt the experience to your performance style.</p></details>
+<details><summary>Does The Note actually read minds?</summary><p>No. The Note is designed exclusively for theatrical magic and entertainment. It does not provide supernatural abilities.</p></details>
+</div>
+</section>
+<div class="closing"><div class="eyebrow">Your next impossible moment</div><h2>Make the impossible<br><em>feel natural.</em></h2><p>Ordinary handwriting. Extraordinary possibilities.</p><button class="primary" data-scroll="tn-modes">Explore the effects ↑</button></div>
+</main>
+<footer><div><strong style="font-family:Georgia;font-size:18px;color:#191919">The Note.</strong><br>Created by Heri Sanjaya.</div><div>Designed for magic and entertainment.</div></footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('tn');
+const $=s=>root.querySelector(s);
+const modes=[
+{index:'01 / Visual Magic',title:'Bring drawings to life.',desc:'A spectator draws a star on their own phone. With a gesture, it disappears, returns, and moves without you touching the screen.',desc2:'Then, the impossible happens: their drawing travels from their phone to yours.',steps:'Vanish & reappear · Animation · Impossible transfer'},
+{index:'02 / Peek Mode',title:'A thought. Revealed.',desc:'Your spectator thinks of a word and handwrites each letter in a different random position. They fill the remaining spaces with unrelated letters, until the original letters are indistinguishable from the rest.',desc2:'A seemingly meaningless canvas. And yet, you can reveal the exact word they are thinking of.',steps:'Handwritten letters · Thought revelation'},
+{index:'03 / Gravity Mode',title:'Let gravity do the magic.',desc:'Ask your spectator to think of a word. Handwrite a collection of random letters and give the phone a little shake. Some letters fall away while others remain.',desc2:'Another shake, and the remaining letters move together to form their thought-of word.',steps:'Shake · Falling letters · Visual revelation'},
+{index:'04 / Prediction Mode',title:'Naturally impossible.',desc:'Imagine a series of handwritten instructions prepared in your notes. Your spectator freely says a number between 0 and 9.',desc2:'A natural swipe as you move to the next instruction registers their choice, allowing you to build impossible predictions into your routine.',steps:'Free selection · Natural gestures · Predictions'}
+];
+const star='<svg class="star" viewBox="0 0 100 100" role="img" aria-label="Handwritten star"><path d="M49 10 L61 38 L92 40 L67 60 L77 89 L49 71 L21 88 L30 59 L8 40 L38 37 Z" stroke="#292929" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+const phone=content=>'<div class="phone"><div class="notch"></div><div class="screen"><div class="topline">THE NOTE</div><div class="canvas">'+content+'</div></div></div>';
+const chars=['S','A','K','T','O','R','X','N','U','L','M','C','P','F','E','B','D','Y'];
+function letterGrid(){return '<div class="letters">'+chars.map((c,i)=>'<span class="letter" data-letter="'+i+'" style="left:'+((i*37+11)%89)+'%;top:'+((i*23+5)%91)+'%;transform:rotate('+((i*17)%37-18)+'deg)">'+c+'</span>').join('')+'</div>';}
+function show(m){
+ root.querySelectorAll('.tab').forEach((b,i)=>{b.classList.toggle('active',i===m);b.setAttribute('aria-selected',String(i===m));b.tabIndex=i===m?0:-1});
+ $('#tn-panel').setAttribute('aria-labelledby','tn-tab-'+m);
+ const d=modes[m];['index','title','desc','desc2','steps'].forEach(k=>$('#tn-'+k).textContent=d[k]);
+ const pictures=[star,letterGrid(),'<div class="reveal" style="font-family:Georgia,serif;letter-spacing:3px;transform:rotate(-4deg)">STAR</div>','<div style="font-size:17px;text-align:center">Say out loud<br>any number<br>from 0 to 9.</div>'];
+ const labels=['Illustration of a handwritten star on a phone','Illustration of scattered handwritten letters','Illustration of letters forming the word STAR','Illustration of a handwritten prediction instruction'];
+ $('#tn-devices').innerHTML=phone(pictures[m]);
+ $('#tn-devices').setAttribute('aria-label',labels[m]);
+}
+root.querySelectorAll('[data-scroll]').forEach(b=>b.onclick=()=>$('#'+b.dataset.scroll).scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
+root.querySelectorAll('[data-mode]').forEach(b=>{
+ b.onclick=()=>show(Number(b.dataset.mode));
+ b.addEventListener('keydown',e=>{let next=Number(b.dataset.mode);if(e.key==='ArrowRight')next=(next+1)%4;else if(e.key==='ArrowLeft')next=(next+3)%4;else if(e.key==='Home')next=0;else if(e.key==='End')next=3;else return;e.preventDefault();show(next);$('#tn-tab-'+next).focus()});
+});
+
+})();
+</script>
+</body>
+</html>
